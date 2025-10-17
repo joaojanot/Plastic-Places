@@ -1,0 +1,60 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Home
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class=" row justify-content-center mb-4">
+            <div class="col-md-8 text-start">
+                <div>
+                    <h2 class="mb-4 text-start">Welcome to Plastic Places</h2>
+                    <p class="text-justify text-start">Ever wonder how much single-use plastic your favorite restaurant or market uses? <strong>Plastic Places</strong> is a community-driven platform where you can discover and rate businesses based on their plastic footprint.
+                    Our goal is simple: to bring awareness to plastic consumption. By rating places based on the disposables they use—like cups, bags, and cutlery—we can empower consumers to make more sustainable choices. A great meal is even better when it doesn't cost the Earth.
+                    Search for a place below or add a new one to help us build a more conscious world, one review at a time.
+                    </p>
+                </div>
+                {% include 'components/_ratings_explanation.html' %}
+                <div class="mb-4">
+                    <form method="get" action="{{ url_for('index') }}" class="d-flex flex-column flex-md-row gap-2">
+                        <input autocomplete="off" type="search" name="q" class="form-control" placeholder="Search by place name or location..." value="{{ query or '' }}">
+                        
+                        <select name="sort" class="form-select" style="max-width: 200px;">
+                            <option value="">Sort by...</option>
+                            <option value="asc" {% if sort == 'asc' %}selected{% endif %}>Rating (Low to High)</option>
+                            <option value="desc" {% if sort == 'desc' %}selected{% endif %}>Rating (High to Low)</option>
+                        </select>
+                        
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+                <div class="justify-content-start row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                    {% if places %}
+                        {% for place in places %}
+                        <div class="col">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <a class="card-title" id="place_page_link" href="{{ url_for('place_page', place_id=place.id) }}">{{ place.name }}</a>
+                                    <p class="card-text">
+                                        <a href="https://www.google.com/search?q={{ place.location }}" class="text-muted text-decoration-none">
+                                            {{ place.location }}
+                                        </a>
+                                    </p>
+                                </div>
+                                <div class="card-footer">
+                                    <medium>Plastic Rating: <strong>{{ place.plastic_rating }}</strong> / 10</medium>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center">
+                            <p class="lead">No places found. Try a different search or add a new place!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

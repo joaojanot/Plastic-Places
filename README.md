@@ -1,0 +1,75 @@
+# PLASTIC PLACES
+
+### Video Demo:  https://youtu.be/3cfscrNmyqE
+
+### Description: 
+
+Plastic Places is a website that I developed based on an idea I had while shopping in a supermarket in my city, which uses lots of plastic disposables in their bakery section, even though they claim to be a "green" place, not even having any plastic bags for their customers (Yeah, this isn't the norm in Brazil). 
+
+The website works based on user-activity: a user must add a place into the database for it to be displayed on the home page. 
+
+In an ideal scenario, the websites purpose would be that people checked the application before going to a new place, to see if the place cares for the environment. Also, people who care about plastic use could alert other people by adding places they went that used too much plastic disposables. While a large and engaged community, the owners of the places could look forward to use less plastic disposables, swapping them for more eco-friendly alternatives.
+
+To measure how much a place is eco-friendly, I used a very simple system, since the purpose of this project isn't making it perfect, but making it at all. There are 12 types of plastic disposables a place can have. The ammount of types of dispossables a place have defines the plastic rating of it, rating the place from 1-10.
+
+- Rating of 10 = 0-1 types
+- Rating of 9 = 2 types
+- Rating of 8 = 3 types
+-
+-
+-
+- Rating of 2 = 9 types
+- Rating of 1 = 10-12 types
+
+### Add a place (add.html)
+
+To add a place, there's a link in the header that redirects the user to the Add Place page. There, when logged in, the user can input the name of the place, where it is in the world (e.g., Cambridge, USA), and then list of checkboxes with all the plastic disposables the user could have seen in the respective place, from a list of 12:
+
+- Cups
+- Boxes
+- Bags
+- Foam
+- Cutlery
+- Straws
+- Bottles
+- Plates
+- Sachets
+- Sauce Pots
+- Bowls
+- Plastic Wrap
+
+Below the list, the user can add a review if they want to.
+
+### Home page (index.html)
+
+After a place is added to the database, it appears on the home page. This page is composed by a welcome heading, followed by a text explaining the purpose of the website. Completing the introduction, there's an explanation of how the plastic rating is calculated.
+
+After the introduction is made to the user, there's a search bar, with a filter where the user can select if they want to see the list ascending or descending, based on the plastic rating of the places, and finally there is a list of the cards for all the places in the website's database.
+
+Each card has the name of the place, that when clicked leads to the place's page (more details on that later), the location of the place, that when clicked leads to the google search of this location, and finally the plastic rating, ranging from 1 to 10.
+
+### Place page (place.html)
+
+in the place page, the user can see the name of the place, its location and the user who added the place to the website, all this before the explanation of how the plastic rating works and the plastic rating itself. After the rating, there's a list of all the disposables associated to the place. Finally, the user can add a review and see all the reviews associated with the place, each one displaying the name of the user who reviewed it. 
+
+### Edit place page (edit.html)
+
+In the place page, the user, if logged in, has the option to edit the disposables in the place, thou editing the plastic rating of it. In the edit page, there are the same 12 checkboxes to be marked by the user. Before updating, the user is obliged to write a review of the place, that could be used to justify the new rating. This measure prevents a malicious user (probably a place owner) of updating the rating and making it better without leaving their name written on the place's page.
+
+### About page (about.html)
+
+The website has an About page, explaining that this is my final project for the CS50 course. It also has a list of all technologies used, including a mention to the AI used to help me during the process: Goggle's Gemini. At the end of the page, there's a button with the link to my linktree page, with all my social media and portfolio.
+
+### Register, login and logout (register.html, login.html, logout route)
+
+Finally, the app has a system of logging in and out of the application, using an sql table users pplus the logic using flask session and python.
+
+### Technologies used
+
+The website was first designed by me in Figma, then I used most of the same structure presented in the course for the problem set Finance, using Flask, Python, SQLite, HTML, CSS, JS and Bootstrap. I used 3 sql tables, one for the users, other for the places and finally one for the reviews. 
+
+app.py deals with all the backend of the app
+
+Finally the javascript is used to display the flash messages during the working of the application.
+
+One last thing, I populated the database with 20 fake places generated by AI, so I could see the website in its full potential, with the home page full of places.

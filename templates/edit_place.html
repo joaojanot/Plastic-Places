@@ -1,0 +1,43 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Edit {{ place.name }}
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-start mb-4">Edit Disposables for {{ place.name }}</h2>
+            <form action="{{ url_for('edit_place', place_id=place.id) }}" method="post">
+                
+                <h4 class="mb-3 text-start">Select all disposables currently present in the place.</h4>
+                <div class="row">
+                    {# Loop through all possible disposable types and check if they are in initial_disposables #}
+                    {% set all_disposables = ['cups', 'bottles', 'boxes', 'plates', 'bags', 'sachets', 'foam', 'sauce pots', 'cutlery', 'bowls', 'straws', 'plastic wrap'] %}
+                    {% for disposable in all_disposables %}
+                        {% if loop.index0 % 2 == 0 %} {# Start a new row for every 2nd item (adjust for desired columns) #}
+                            {% if not loop.first %}</div>{% endif %} <div class="col-6">
+                        {% endif %}
+                        <div class="form-check text-start">
+                            <input class="form-check-input text-start" type="checkbox" value="{{ disposable }}" id="{{ disposable | replace(' ', '-') }}" name="disposables"
+                                {% if disposable in initial_disposables %}checked{% endif %}>
+                            <label class="form-check-label" for="{{ disposable | replace(' ', '-') }}">{{ disposable | capitalize }}</label>
+                        </div>
+                    {% endfor %}
+                    </div> {# Close the last col-6 #}
+                </div>
+
+                <hr class="my-4">
+
+                <div class="mb-3">
+                    <textarea class="form-control" placeholder="Add a review to update the disposables (min 50 characters)" id="review" name="review" style="height: 150px" required minlength="50"></textarea>
+                </div>
+                
+                <button class="btn btn-primary w-100 py-2 mb-2" type="submit">Update Disposables</button>
+                <a href="{{ url_for('place_page', place_id=place.id) }}" class="btn btn-secondary w-100 py-2">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

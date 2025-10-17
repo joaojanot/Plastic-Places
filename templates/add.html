@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Add a New Place
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2 class="text-start mb-4">Add a New Place</h2>
+            <form action="/add" method="post">
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="place_name" name="place_name" placeholder="Place name" required autocomplete="off">
+                    <label for="place_name">Place name</label>
+                </div>
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control" id="location" name="location" placeholder="Location" required>
+                    <label for="location">Location (e.g., Cambridge, USA)</label>
+                </div>
+                
+                <hr class="my-4">
+                
+                <h4 class="mb-3 text-start">Plastic disposables in the place</h4>
+                <div class="row text-start">
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="cups" id="cups" name="disposables">
+                            <label class="form-check-label" for="cups">Cups</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="boxes" id="boxes" name="disposables">
+                            <label class="form-check-label" for="boxes">Boxes</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="bags" id="bags" name="disposables">
+                            <label class="form-check-label" for="bags">Bags</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="foam" id="foam" name="disposables">
+                            <label class="form-check-label" for="foam">Foam</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="cutlery" id="cutlery" name="disposables">
+                            <label class="form-check-label" for="cutlery">Cutlery</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="straws" id="straws" name="disposables">
+                            <label class="form-check-label" for="straws">Straws</label>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="bottles" id="bottles" name="disposables">
+                            <label class="form-check-label" for="bottles">Bottles</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="plates" id="plates" name="disposables">
+                            <label class="form-check-label" for="plates">Plates</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="sachets" id="sachets" name="disposables">
+                            <label class="form-check-label" for="sachets">Sachets</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="sauce_pots" id="sauce_pots" name="disposables">
+                            <label class="form-check-label" for="sauce_pots">Sauce pots</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="bowls" id="bowls" name="disposables">
+                            <label class="form-check-label" for="bowls">Bowls</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="plastic_wrap" id="plastic_wrap" name="disposables">
+                            <label class="form-check-label" for="plastic_wrap">Plastic wrapp</label>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="mb-3">
+                    <textarea class="form-control" placeholder="Add review (Optional)" id="review" name="review" style="height: 100px"></textarea>
+                </div>
+                
+                <button class="btn btn-primary w-100 py-2" type="submit">Add Place</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

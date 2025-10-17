@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    About
+{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 text-start">
+                
+                <h2 class="mb-4">About This Project</h2>
+                
+                <p class="lead">
+                    This website was created by <strong>João Janot</strong> as the final project for Harvard University's renowned <a href="https://cs50.harvard.edu/x/" target="_blank">CS50x</a> course.
+                </p>
+                
+                <hr class="my-4">
+                
+                <h4 class="mb-3">Technologies Used</h4>
+                <ul class="list-inline">
+                    <li class="list-inline-item"><span class="badge bg-primary">Python</span></li>
+                    <li class="list-inline-item"><span class="badge bg-secondary">Flask</span></li>
+                    <li class="list-inline-item"><span class="badge bg-success">SQLite</span></li>
+                    <li class="list-inline-item"><span class="badge bg-danger">HTML</span></li>
+                    <li class="list-inline-item"><span class="badge bg-warning text-dark">CSS</span></li>
+                    <li class="list-inline-item"><span class="badge bg-info text-dark">JavaScript</span></li>
+                </ul>
+
+                <p>
+                    The development of this application was also supported by Google's Gemini AI.
+                </p>
+
+                <hr class="my-4">
+
+                <p>You can find more of my work and connect with me here:</p>
+                <a href="https://linktr.ee/joaojanot" class="btn btn-primary" target="_blank">
+                    Connect on LinkedIn & More
+                </a>
+                
+            </div>
+        </div>
+    </div>
+{% endblock %}

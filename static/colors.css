@@ -1,0 +1,52 @@
+:root {
+    /* ==      REF: Color Palette      == */
+    --ref-blue-900: #151C30;
+    --ref-blue-700: #1C2640;
+    --ref-blue-500: #2F3F6B;
+    --ref-blue-300: #a7bcf1;
+    --ref-blue-100: #EAECF0;
+    --ref-grey-900: #202020;
+    --ref-grey-700: #4C4C4C;
+    --ref-grey-500: #A9A9A9;
+    --ref-grey-300: #E9E9E9;
+    --ref-grey-100: #F8F8F8;
+    --ref-red-900: #290000;
+    --ref-red-700: #530000;
+    --ref-red-500: #7C0000;
+    --ref-red-300: #EC9999;
+    --ref-red-100: #FAE5E5;
+    --ref-green-900: #122218;
+    --ref-green-700: #244530;
+    --ref-green-500: #356747;
+    --ref-green-300: #BDDEC9;
+    --ref-green-100: #EEF7F1;
+    --ref-yellow-900: #332000;
+    --ref-yellow-700: #664100;
+    --ref-yellow-500: #996100;
+    --ref-yellow-300: #FFDA99;
+    --ref-yellow-100: #FFF6E5;
+
+    /* ==      SYS: System colors      == */
+    --sys-accent-primary: var(--ref-blue-500);
+    --sys-accent-on-primary: var(--ref-blue-100);
+    --sys-accent-primary-container: var(--ref-blue-300);
+    --sys-accent-on-primary-container:var(--ref-blue-700);
+    --sys-surface-surface:var(--ref-grey-100);
+    --sys-surface-on-surface:var(--ref-grey-900);
+    --sys-surface-on-surface-variant:var(--ref-grey-700);
+    --sys-surface-container:var(--ref-grey-300);
+    --sys-outline-outline:var(--ref-grey-500);
+    --sys-outline-outline-variant:var(--ref-grey-300);
+    --sys-states-error:var(--ref-red-500);
+    --sys-states-on-error:var(--ref-red-100);
+    --sys-states-error-container:var(--ref-red-300);
+    --sys-states-on-error-container:var(--ref-red-900);
+    --sys-states-success:var(--ref-green-500);
+    --sys-states-on-success:var(--ref-green-100);
+    --sys-states-success-container:var(--ref-green-300);
+    --sys-states-on-success-container:var(--ref-green-900);
+    --sys-states-warning:var(--ref-yellow-500);
+    --sys-states-on-warning:var(--ref-yellow-100);
+    --sys-states-warning-container:var(--ref-yellow-300);
+    --sys-states-on-warning-container:var(--ref-yellow-900);
+}

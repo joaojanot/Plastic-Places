@@ -1,0 +1,71 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    {{ place.name }}
+{% endblock %}
+
+{% block body %}
+<div class="container mb-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="d-flex flex-column mb-2">
+                <h2 class="text-start">{{ place.name }}</h2>
+                <p class="text-start text-muted fs-6 mb-0">{{ place.location }}</p>
+                <p class="text-start text-muted mb-0">Added by: {{ place.owner_name }}</p>
+            </div>
+            {% if place.updated_at %}
+                <p class="text-muted">Last updated: {{ place.updated_at }}</p>
+            {% endif %}
+
+            <hr>
+
+            <h4 class="mb-2 text-start">Plastic Rating: <strong>{{ place.plastic_rating }}</strong> / 10</h4>
+
+            {% include 'components/_ratings_explanation.html' %}
+
+            <div class="text-start" id="disposables_in_the_place">
+                <div class="d-flex flex-md-row flex-sm-column justify-content-between">
+                    <h4 class="mb-0 lh-0">Disposables in the place</h4>
+                    <a href="{{ url_for('edit_place', place_id=place.id) }}" class="btn btn-secondary" title="Edit plastic rating">
+                        <i class="bi bi-pencil-square"></i> Edit Disposables
+                    </a>
+                </div>
+                <ul>
+                    {% for disposable in disposables %}
+                    <li>
+                        {{ disposable | replace('_', ' ') | capitalize }}
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% if session.user_id %}
+                <h4 class="mt-4 text-start">Leave a Review</h4>
+                <form action="{{ url_for('place_page', place_id=place.id) }}" method="post" class="mb-4">
+                    <div class="mb-3">
+                        <textarea class="form-control" name="review" rows="3" placeholder="Write your review here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary container-fluid">Submit Review</button>
+                </form>
+            {% else %}
+                <p class="text-center my-4">
+                    <a href="{{ url_for('login') }}" class="btn btn-primary container-fluid">Log in to leave a review</a>
+                </p>
+            {% endif %}
+
+            <h4 class="mt-4 text-start">Reviews</h4>
+            {% if reviews %}
+                <ul class="list-group list-group-flush">
+                    {% for review in reviews %}
+                    <li class="list-group-item text-start" id="review">
+                        <label>{{ review.reviewer_name }}</label>
+                        <p>{{ review.review }}</p>
+                    </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No reviews yet for this place. Be the first to add one!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

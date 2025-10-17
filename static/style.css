@@ -1,0 +1,121 @@
+@import url('colors.css');
+@import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css");
+
+body {
+    display: flex;
+    flex-direction: column;
+    gap: 8em;
+    font-family: sans-serif;
+    background-color: var(--sys-surface-surface);
+    color: var(--sys-surface-on-surface);
+    text-align: center;
+    height: 100vh;
+}
+
+nav {
+    background-color: var(--sys-accent-primary);
+    position: fixed;
+}
+
+h2 {
+    color: var(--sys-accent-primary);
+    font-weight: 600;
+}
+
+p {
+    font-size: 1em;
+    color: var(--sys-surface-on-surface);
+}
+
+label {
+    font-size: 1em;
+    color: var(--sys-surface-on-surface-variant);
+}
+
+strong {
+    color: var(--sys-accent-primary);
+    font-weight: 600;
+}
+
+.badge {
+    font-size: medium;
+}
+
+.navbar-brand {
+    color: var(--sys-accent-on-primary);
+}
+
+.nav-link {
+    color: var(--sys-accent-on-primary);
+}
+.btn-primary {
+    background-color: var(--sys-accent-primary);
+    color: var(--sys-accent-on-primary);
+    border: none;
+}
+
+.btn-primary:hover,
+.btn.btn-primary.active.focus,
+.btn.btn-primary.active:focus,
+.btn.btn-primary.active:hover,
+.btn.btn-primary:active.focus,
+.btn.btn-primary:active:focus,
+.btn.btn-primary:active:hover {
+    background-color: var(--sys-accent-primary-container);
+    color: var(--sys-accent-on-primary-container);
+    border: none;
+}
+
+.btn-secondary {
+    background-color: var(--sys-surface-surface);
+    border: solid;
+    border-color: var(--sys-accent-primary);
+    color: var(--sys-accent-primary);
+}
+
+.btn-secondary:hover,
+.btn.btn-secondary.active.focus,
+.btn.btn-secondary.active:focus,
+.btn.btn-secondary.active:hover,
+.btn.btn-secondary:active.focus,
+.btn.btn-secondary:active:focus,
+.btn.btn-secondary:active:hover {
+    background-color: var(--sys-accent-primary-container);
+    color: var(--sys-accent-on-primary-container);
+}
+
+.badge {
+    background-color: var(--sys-accent-primary);
+    color: var(--sys-accent-on-primary);
+}
+
+.table,
+.table-primary {
+    --bs-table-color: var(--sys-accent-on-primary-container);
+    --bs-table-bg: var(--ref-blue-100);
+}
+    
+#place_page_link {
+    color: var(--sys-surface-on-surface);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.25em;
+}
+
+#place_page_link:hover {
+    color: var(--sys-accent-primary);
+    text-decoration: underline;
+}
+
+#explanation {
+    padding: 1em;
+    background-color: var(--sys-accent-primary-container);
+    color: var(--sys-accent-on-primary-container);
+    margin-top: 1em;
+    margin-bottom: 1em;
+}
+
+#review {
+    padding: 1em;
+    background-color: var(--sys-surface-container);
+}
